@@ -1,0 +1,98 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidAspectRatio(ratio) {
+      return ratio in ['PORTRAIT_9_16', 'LANDSCAPE_16_9', 'SQUARE_1_1'];
+    }
+
+    function isValidStatus(status) {
+      return status in ['DRAFT', 'RENDERED', 'POSTED'];
+    }
+
+    function isValidVideoProject(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 1000 &&
+             data.durationSeconds is int && data.durationSeconds >= 15 && data.durationSeconds <= 120 &&
+             data.aspectRatio is string && data.aspectRatio.size() <= 30 && isValidAspectRatio(data.aspectRatio) &&
+             data.visualStyle is string && data.visualStyle.size() >= 1 && data.visualStyle.size() <= 60 &&
+             data.socialCaption is string && data.socialCaption.size() <= 1000 &&
+             data.hashtags is list && data.hashtags.size() <= 15 &&
+             (data.hashtags.size() == 0 || (data.hashtags[0] is string && data.hashtags[0].size() <= 50)) &&
+             data.scenesJson is string && data.scenesJson.size() >= 2 && data.scenesJson.size() <= 32000 &&
+             data.sceneCount is int && data.sceneCount >= 1 && data.sceneCount <= 16 &&
+             data.voiceoverEnabled is bool &&
+             data.captionsEnabled is bool &&
+             data.status is string && data.status.size() <= 20 && isValidStatus(data.status) &&
+             (!('postedPlatform' in data) || data.postedPlatform == null || (data.postedPlatform is string && data.postedPlatform.size() <= 60)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow get: if isOwner(userId) && isValidId(projectId);
+      allow list: if isOwner(userId);
+      allow delete: if isOwner(userId) && isValidId(projectId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       incoming().userId == userId &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'prompt', 'durationSeconds', 'aspectRatio',
+                         'visualStyle', 'socialCaption', 'hashtags', 'scenesJson',
+                         'sceneCount', 'voiceoverEnabled', 'captionsEnabled', 'status',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'prompt', 'durationSeconds', 'aspectRatio',
+                         'visualStyle', 'socialCaption', 'hashtags', 'scenesJson',
+                         'sceneCount', 'voiceoverEnabled', 'captionsEnabled', 'status',
+                         'postedPlatform', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidVideoProject(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       isValidVideoProject(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'prompt', 'durationSeconds', 'aspectRatio', 'visualStyle',
+                           'socialCaption', 'hashtags', 'scenesJson', 'sceneCount',
+                           'voiceoverEnabled', 'captionsEnabled', 'status', 'updatedAt'
+                         ]) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'status', 'postedPlatform', 'updatedAt'
+                         ])
+                       );
+    }
+  }
+}

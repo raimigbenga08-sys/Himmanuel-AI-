@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "AI-generated social media video project blueprint, storyboard scenes, script, and posting status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Generated video project title (1-140 chars)."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Original user video prompt (1-1000 chars)."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Target video length in seconds (15 to 120)."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["PORTRAIT_9_16", "LANDSCAPE_16_9", "SQUARE_1_1"],
+          "description": "Target social media aspect ratio."
+        },
+        "visualStyle": {
+          "type": "string",
+          "description": "Selected visual direction preset."
+        },
+        "socialCaption": {
+          "type": "string",
+          "description": "Ready-to-post social media caption."
+        },
+        "hashtags": {
+          "type": "array",
+          "description": "Up to 15 social media hashtags."
+        },
+        "scenesJson": {
+          "type": "string",
+          "description": "Serialized storyboard scenes JSON array."
+        },
+        "sceneCount": {
+          "type": "integer",
+          "description": "Number of storyboard scenes (1 to 16)."
+        },
+        "voiceoverEnabled": {
+          "type": "boolean",
+          "description": "Whether voiceover narration is enabled."
+        },
+        "captionsEnabled": {
+          "type": "boolean",
+          "description": "Whether burned-in kinetic captions are enabled."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "RENDERED", "POSTED"],
+          "description": "Production and social posting state."
+        },
+        "postedPlatform": {
+          "type": "string",
+          "description": "Optional platform name where the video was shared."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "prompt",
+        "durationSeconds",
+        "aspectRatio",
+        "visualStyle",
+        "socialCaption",
+        "hashtags",
+        "scenesJson",
+        "sceneCount",
+        "voiceoverEnabled",
+        "captionsEnabled",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/VideoProject"
+      },
+      "description": "Per-user AI video projects, storyboards, captions, and weekly posting tracker."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ReelCraft",
+  "description": "Free, ad-free AI video studio that transforms prompts into up to 2-minute social media videos with storyboards, narration, and MP4 export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

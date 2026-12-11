@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">ReelCraft</string>
+
+    <!-- Brand & Auth -->
+    <string name="auth_tagline_badge">FREE STUDIO • NO ADS</string>
+    <string name="auth_free_no_ads_pill">100% Free • Zero Ads • No Paywalls</string>
+    <string name="auth_headline">Turn Any Prompt Into a 2-Minute Video.</string>
+    <string name="auth_subheadline">Script, storyboard, AI visuals, voiceover, and ready-to-post MP4 reels for your weekly social media drops.</string>
+    <string name="auth_pill_two_min">Up to 2:00 MP4</string>
+    <string name="auth_pill_ai_storyboard">AI Director &amp; Visuals</string>
+    <string name="auth_pill_social_export">1-Tap Social Share</string>
+    <string name="auth_card_title">Sync Your Creator Studio</string>
+    <string name="auth_card_body">Sign in with Google to save your weekly video scripts, storyboards, and posting streak across devices.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="auth_checking_session">Checking session…</string>
+    <string name="auth_signing_in">Signing in…</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_library">Library</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_back">Back</string>
+    <string name="studio_header_badge">100% FREE • NO ADS</string>
+
+    <!-- Studio Screen -->
+    <string name="studio_title">AI Video Studio</string>
+    <string name="studio_subtitle">Describe your idea and generate a complete multi-scene video up to 2 minutes long.</string>
+    <string name="prompt_label">Video Prompt</string>
+    <string name="prompt_placeholder">e.g. A 2-minute breakdown of 5 free morning habits that double creative focus, energetic pacing…</string>
+    <string name="starter_prompts_label">Weekly Creator Ideas</string>
+    <string name="duration_label">Target Duration</string>
+    <string name="duration_max_hint">Up to 2:00 (120s)</string>
+    <string name="aspect_ratio_label">Social Aspect Ratio</string>
+    <string name="visual_style_label">Visual Direction</string>
+    <string name="audio_captions_label">Audio &amp; Captions</string>
+    <string name="toggle_voiceover">AI Voiceover Narration</string>
+    <string name="toggle_voiceover_sub">Synthesize spoken narration synced to each scene</string>
+    <string name="toggle_captions">Burned-In Captions</string>
+    <string name="toggle_captions_sub">Crisp high-contrast subtitles for silent scrollers</string>
+    <string name="action_generate_video">Generate Storyboard &amp; Visuals</string>
+    <string name="action_new_prompt">New Video</string>
+
+    <!-- Storyboard Editor -->
+    <string name="storyboard_title">Storyboard Timeline</string>
+    <string name="action_save_draft">Save Edits</string>
+    <string name="action_render_mp4">Render MP4 Video</string>
+    <string name="action_open_preview">Preview &amp; Share</string>
+    <string name="action_retry_visuals">Generate Missing Visuals</string>
+    <string name="social_pack_title">Social Media Post Pack</string>
+    <string name="social_caption_label">Post Caption</string>
+    <string name="scene_narration_label">Voiceover Narration</string>
+    <string name="scene_caption_label">On-Screen Caption</string>
+    <string name="action_regenerate_frame">Regenerate visual</string>
+
+    <!-- Library Screen -->
+    <string name="library_title">Creator Library</string>
+    <string name="weekly_cadence_title">Weekly Posting Cadence</string>
+    <string name="weekly_cadence_goal">Target: at least 1 social video per week</string>
+    <string name="library_empty_title">Your Studio Queue Is Empty</string>
+    <string name="library_empty_body">Head to the Studio tab to turn your first prompt into an up-to-2-minute video for your weekly social drop.</string>
+    <string name="action_create_first_video">Create First Video</string>
+    <string name="action_delete_project">Delete project</string>
+    <string name="confirm_delete_title">Delete Video Project?</string>
+    <string name="confirm_delete_body">This removes the script from your cloud library and deletes local rendered files.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Preview & Export Screen -->
+    <string name="preview_title">Preview &amp; Share</string>
+    <string name="action_save_gallery">Save to Gallery</string>
+    <string name="action_share_social">Share to Socials</string>
+    <string name="action_copy_caption">Copy Caption &amp; Tags</string>
+    <string name="action_mark_posted">Mark Posted</string>
+    <string name="mark_posted_dialog_title">Where did you post this video?</string>
+    <string name="msg_saved_gallery">Saved to Movies/ReelCraft in your Gallery.</string>
+    <string name="msg_caption_copied">Caption &amp; hashtags copied to clipboard.</string>
+    <string name="msg_marked_posted">Marked as posted! Weekly cadence updated.</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_brand_logo">ReelCraft logo</string>
+    <string name="cd_hero_banner">ReelCraft AI video studio artwork</string>
+    <string name="cd_scene_thumbnail">AI generated scene visual</string>
+</resources>
